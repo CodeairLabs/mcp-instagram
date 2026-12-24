@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+:root {
+  --ui-primary: #08796a;
+  --paper: #fff;
+  --line: #dee6e4;
+  background: #f4f7f6;
+  color: #17302d;
+  font-family: system-ui, sans-serif;
+}
+.dark {
+  --ui-primary: #70e1c4;
+  --paper: #152322;
+  --line: #29433f;
+  background: #0b1615;
+  color: #edf8f6;
+}
+body {
+  background: inherit;
+  color: inherit;
+}
+main {
+  max-width: 980px;
+  margin: auto;
+  padding: 2rem 5%;
+  overflow-wrap: anywhere;
+}
+header,
+section,
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+strong {
+  font-size: 1.2rem;
+  letter-spacing: -0.04em;
+}
+strong span {
+  color: var(--ui-primary);
+  font-size: 1.8rem;
+  vertical-align: middle;
+}
+nav {
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--line);
+  margin: 1rem 0 2rem;
+  gap: 0.3rem;
+}
+nav a {
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+.active {
+  color: var(--ui-primary);
+  box-shadow: inset 0 -2px;
+  font-weight: 650;
+}
+h1 {
+  font-size: clamp(2rem, 6vw, 2.7rem);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  text-transform: capitalize;
+  margin: 0.6rem 0 1.4rem;
+}
+h2 {
+  font-weight: 620;
+  font-size: 1.1rem;
+  margin: 1.2rem 0;
+}
+article h2 {
+  margin: 0;
+}
+article,
+form,
+.gridbox a {
+  background: var(--paper);
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  margin: 0.75rem 0;
+}
+.gridbox {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+small {
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  color: var(--ui-primary);
+  font-size: 0.72rem;
+}
+b {
+  display: block;
+  font-size: 2.5rem;
+}
+p,
+pre,
+summary {
+  margin: 0.8rem 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+pre {
+  white-space: pre-wrap;
+}
+summary,
+button {
+  cursor: pointer;
+}
+article a,
+summary,
+details button {
+  color: var(--ui-primary);
+}
+form {
+  margin: 10vh auto;
+  max-width: 410px;
+  padding: 2rem;
+}
+input,
+select {
+  background: var(--paper);
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  max-width: 100%;
+  margin: 0.5rem 0.5rem 0.5rem 0;
+}
+form input {
+  width: 100%;
+  display: block;
+  margin-bottom: 1.3rem;
+}
+img,
+video {
+  max-height: 420px;
+  max-width: 100%;
+}
+[role="alert"] {
+  color: #db5050;
+}
