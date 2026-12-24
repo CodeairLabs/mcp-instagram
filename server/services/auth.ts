@@ -1,3 +1,4 @@
+import { authModels } from "./auth-models.ts";
 import { betterAuth } from "better-auth";
 import pg from "pg";
 import { createError, getRequestHeaders, type H3Event } from "h3";
@@ -8,10 +9,7 @@ export const auth = betterAuth({
   database: pool,
   baseURL: base,
   secret: env.BETTER_AUTH_SECRET,
-  user: { modelName: "users" },
-  session: { modelName: "sessions" },
-  account: { modelName: "accounts" },
-  verification: { modelName: "verifications" },
+  ...authModels,
   emailAndPassword: { enabled: true, minPasswordLength: 12, autoSignIn: false },
 });
 export function check(value: unknown, statusCode = 400): asserts value {

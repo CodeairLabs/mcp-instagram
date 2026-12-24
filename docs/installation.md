@@ -10,3 +10,5 @@ Use Node 24 and pnpm 10.28.1 for source development. Docker deployments need Com
 6. Verify `curl -fsS http://localhost:3000/api/health` and the worker heartbeat in Administration.
 
 Use `docker compose down` to stop without deleting the database volume.
+
+Local setup without Meta is supported on localhost. Leave both INSTAGRAM_APP_ID and INSTAGRAM_APP_SECRET empty. Generate the authentication, encryption and webhook secrets as above. The dashboard and worker can start, and Instagram connections and webhooks remain disabled. Set both Meta credentials and run `docker compose up -d` to enable them. Migrations require only DATABASE_URL.

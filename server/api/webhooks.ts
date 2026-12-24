@@ -1,9 +1,10 @@
 import { z } from "zod";
 import { check } from "../services/auth";
-import { env } from "../services/config";
+import { env, instagramEnabled } from "../services/config";
 import { signed, digest } from "../services/security";
 import { sql, enqueue } from "../services/db";
 export default defineEventHandler(async (e) => {
+  check(instagramEnabled, 503);
   if (e.method === "GET") {
     const q = getQuery(e);
     check(

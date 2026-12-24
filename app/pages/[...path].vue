@@ -208,9 +208,10 @@ onMounted(() => run(load));
       <template v-if="['overview', 'accounts'].includes(page)">
         <section>
           <h2>Instagram accounts</h2>
-          <UButton @click="act('connect')">Connect Instagram</UButton>
+          <UButton v-if="data.instagramEnabled" @click="act('connect')">Connect Instagram</UButton>
         </section>
-        <p v-if="!data.accounts.length">
+        <p v-if="!data.instagramEnabled">Instagram is disabled. Set INSTAGRAM_APP_ID and INSTAGRAM_APP_SECRET in .env and recreate the app and worker.</p>
+        <p v-else-if="!data.accounts.length">
           Connect a Business or Creator account to get started.
         </p>
         <article v-for="a in data.accounts" :key="a.id">
@@ -232,7 +233,7 @@ onMounted(() => run(load));
               @click="act('alias', a.id, a.alias || '')"
               >Save alias</UButton
             >
-            <UButton variant="outline" @click="act('connect')"
+            <UButton v-if="data.instagramEnabled" variant="outline" @click="act('connect')"
               >Reconnect</UButton
             >
             <UButton

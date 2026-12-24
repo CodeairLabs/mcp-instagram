@@ -23,7 +23,7 @@ services:
   migrate:
     <<: *service
     restart: "no"
-    command: pnpm migrate
+    command: ["node", "--import", "tsx", "scripts/migrate.ts"]
     depends_on:
       postgres: { condition: service_healthy }
   app:
@@ -44,7 +44,7 @@ services:
       retries: 10
   worker:
     <<: *service
-    command: pnpm worker
+    command: ["node", "--import", "tsx", "worker/index.ts"]
     stop_grace_period: 9m
     depends_on:
       migrate: { condition: service_completed_successfully }

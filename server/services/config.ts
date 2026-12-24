@@ -12,8 +12,8 @@ export const env = z
       .string()
       .default("")
       .transform((s) => (s ? s.split(",").map((k) => key.parse(k)) : [])),
-    INSTAGRAM_APP_ID: required,
-    INSTAGRAM_APP_SECRET: required,
+    INSTAGRAM_APP_ID: z.string().default(""),
+    INSTAGRAM_APP_SECRET: z.string().default(""),
     INSTAGRAM_WEBHOOK_VERIFY_TOKEN: required,
     INSTAGRAM_REDIRECT_URI: z.url(),
     INSTAGRAM_API_VERSION: z.string().regex(/^v\d+\.\d+$/),
@@ -31,6 +31,18 @@ if (
   env.INSTAGRAM_REDIRECT_URI !== base + "/api/instagram/callback"
 )
   throw Error("Invalid public origin or callback");
+export const instagramEnabled = Boolean(
+  env.INSTAGRAM_APP_ID && env.INSTAGRAM_APP_SECRET,
+);
+if (
+  !instagramEnabled &&
+  (new URL(base).hostname !== "localhost" ||
+    env.INSTAGRAM_APP_ID ||
+    env.INSTAGRAM_APP_SECRET)
+)
+  throw Error(
+    "Set both INSTAGRAM_APP_ID and INSTAGRAM_APP_SECRET. Only localhost supports starting without Meta credentials.",
+  );
 export const log = pino({
   level: env.LOG_LEVEL,
   redact: ["token", "password", "authorization", "*.access_token"],

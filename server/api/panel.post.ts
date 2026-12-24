@@ -2,7 +2,7 @@ import { z } from "zod";
 import { check, member, register } from "../services/auth";
 import { sql } from "../services/db";
 import { connect } from "../services/instagram";
-import { base } from "../services/config";
+import { base, instagramEnabled } from "../services/config";
 import { digest, opaque } from "../services/security";
 import { decide, invoke } from "../services/actions";
 export default defineEventHandler(async (e) => {
@@ -83,6 +83,7 @@ export default defineEventHandler(async (e) => {
     clients,
     users,
     health: health[0],
+    instagramEnabled,
     endpoint: base + "/api/mcp",
   };
 });

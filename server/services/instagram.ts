@@ -1,6 +1,6 @@
 import { ofetch } from "ofetch";
 import { z } from "zod";
-import { env } from "./config.ts";
+import { env, instagramEnabled } from "./config.ts";
 import { sql } from "./db.ts";
 import { open, seal, opaque, digest } from "./security.ts";
 import { check } from "./auth.ts";
@@ -11,6 +11,7 @@ export const permissions = [
   "instagram_business_manage_messages",
 ];
 export async function connect(owner: string) {
+  check(instagramEnabled, 503);
   const state = opaque();
   await sql`insert into states values(${digest(state)},${owner},now()+interval '10 minutes')`;
   return (
@@ -65,6 +66,7 @@ on conflict(account) do update set minute=excluded.minute,calls=case when api_wi
   };
 }
 export async function callback(owner: string, state: string, code: string) {
+  check(instagramEnabled, 503);
   check(
     (
       await sql`delete from states where hash=${digest(state)} and owner=${owner} and expires>now() returning owner`
@@ -124,6 +126,7 @@ export async function account(owner: string, id: string) {
   return row;
 }
 export async function credential(owner: string, id: string) {
+  check(instagramEnabled, 503);
   const [row] =
     await sql`select secret from instagram_credentials join instagram_accounts on id=account where owner=${owner} and account=${id} and expires>now() and status='CONNECTED'`;
   check(row, 409);
@@ -133,6 +136,7 @@ export async function credential(owner: string, id: string) {
   ]);
 }
 export async function refresh(owner: string, id: string) {
+  check(instagramEnabled, 503);
   const token = await credential(owner, id);
   const t = long.parse(
     await ofetch(root + "refresh_access_token", {

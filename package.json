@@ -12,9 +12,9 @@
     "test": "node --test tests/*.test.ts",
     "integration": "vitest run tests/integration.spec.ts",
     "e2e": "playwright test tests/e2e",
-    "admin:create": "tsx scripts/admin.ts",
-    "migrate": "tsx scripts/migrate.ts",
-    "worker": "tsx worker/index.ts"
+    "admin:create": "node --import tsx scripts/admin.ts",
+    "migrate": "node --import tsx scripts/migrate.ts",
+    "worker": "node --import tsx worker/index.ts"
   },
   "dependencies": {
     "nuxt": "4.5.2",
