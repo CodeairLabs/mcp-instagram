@@ -22,7 +22,12 @@ export function enqueue(
   return boss.send(name, data, {
     db: {
       async executeSql(query, values = []) {
-        return { rows: await tx.unsafe(query, values as never[]) };
+        // pg-boss passes pre-serialized JSON. Bind strings as text (oid 25) so
+        // postgres.js does not JSON-encode them a second time.
+        const params = values.map((value) =>
+          typeof value === "string" ? tx.typed(value as never, 25) : value,
+        );
+        return { rows: await tx.unsafe(query, params as never[]) };
       },
     },
   });
