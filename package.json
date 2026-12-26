@@ -37,7 +37,7 @@
     "h3": "1"
   },
   "devDependencies": {
-    "@types/node": "24",
+    "@types/node": "26",
     "@types/pg": "8",
     "@nuxt/eslint": "1",
     "eslint": "9",
