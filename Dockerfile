@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim AS base
+FROM node:26-bookworm-slim AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH
 RUN corepack enable && COREPACK_HOME=/opt/corepack corepack prepare pnpm@10.28.1 --activate
 ENV COREPACK_HOME=/opt/corepack
