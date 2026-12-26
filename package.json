@@ -44,7 +44,7 @@
     "@playwright/test": "1",
     "@nuxt/test-utils": "4",
     "msw": "2",
-    "vitest": "4.1.10",
+    "vitest": "5.1.2",
     "prettier": "3.9.5",
     "drizzle-kit": "0.31.8",
     "typescript": "5.9.3",
